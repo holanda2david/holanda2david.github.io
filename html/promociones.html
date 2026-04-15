@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Promociones - Helados Holanda</title>
+        <link rel="stylesheet" href="../css/style.css">
+    </head>
+    <body>
+        <header>
+            <nav class="navbar">
+               <a href="../index.html" class="logo">
+                   <img src="../img/Logo-bandera.png" alt="Helados Holanda">
+               </a>
+                <ul class="menu">
+                	<li><a href="../index.html">Inicio</a></li>
+                	<li><a href="../html/productos.html">Productos</a></li>
+                	<li><a href="../html/promociones.html">Promociones</a></li>
+                	<li><a href="../html/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="promo-header">
+            <h2>Promociones especiales</h2>
+            <p>Aprovecha nuestras mejores ofertas</p>
+        </section>
+        
+        <section class="entrada">
+            <video autoplay loop muted>
+                <source src="../vid/Promociones.mp4" type="video/mp4">
+            </video>
+        </section>
+        
+        <section class="promociones-container">
+            <div class="promo-card">
+                <img src="../img/Promo1.jpg" alt="Promo 1" class="img-promo">
+                <h3>2x1 en Cornetto</h3>
+                <p>Llevate dos conos al precio de uno</p>
+                <a href="#" class="btn-promo abrir-modal">Ver promoción</a>
+            </div>
+            
+            <div class="promo-card">
+                <img src="../img/Promo2.jpg" alt="Promo 2" class="img-promo">
+                <h3>Magnum 20% OFF</h3>
+                <p>Disfruta tu helado premium con descuento</p>
+                <a href="#" class="btn-promo abrir-modal">Ver promoción</a>
+            </div>
+            
+            <div class="promo-card">
+                <img src="../img/Promo3.jpg" alt="Promo 3" class="img-promo">
+                <h3>Combo familiar</h3>
+                <p>2 botes de helado por solo $100</p>
+                <a href="#" class="btn-promo abrir-modal">Ver promoción</a>
+            </div>
+            
+            <div class="promo-card">
+                <img src="../img/Promo4.jpg" alt="Promo 4" class="img-promo">
+                <h3>3x2 en Paletas y Helados</h3>
+                <p>Llévate más por menos este verano</p>
+                <a href="#" class="btn-promo abrir-modal">Ver promoción</a>
+            </div>
+        </section>
+        
+        <footer class="footer">
+    <div class="footer-contenedor">
+        <div class="columna">
+            <h3>Legal</h3>
+            <ul>
+            	<li><a href="https://corporate.magnumicecream.com/en/notices/privacy/mexico-spanish.html">Aviso de Privacidad</a></li>
+            	<li><a href="">Preferencias de Cookies</a></li>
+            	<li><a href="https://corporate.magnumicecream.com/en/notices/legal/mexico-spanish.html">Términos y Condiciones</a></li>
+            	<li><a href="https://corporate.magnumicecream.com/en/notices/cookies/mexico-spanish.html">Aviso de Cookies</a></li>
+            	<li><a href="https://corporate.magnumicecream.com/en/notices/accessibility/mexico-spanish.html">Accesibilidad</a></li>
+            </ul>
+        </div>
+        <div class="columna">
+            <h3>Ayuda</h3>
+            <ul>
+            	<li><a href="https://www.heladosholanda.com.mx/mapa-del-sitio.html">Mapa del Sitio</a></li>
+            	<li><a href="https://www.heladosholanda.com.mx/store-locator.html">Localizadora de tiendas</a></li>
+            	<li><a href="https://www.heladosholanda.com.mx/contacto.html">Contáctanos</a></li>
+            	<li><a href="https://www.heladosholanda.com.mx/faq.html">Preguntas Frecuentes</a></li>
+            </ul>
+        </div>
+        <div class="columna">
+            <h3>Síguenos</h3>
+            <ul>
+            	<li><a href="https://www.facebook.com/HeladosHolanda/"><img src="../img/Facebook.png" alt="">Facebook</a></li>
+            	<li><a href="https://www.instagram.com/heladosholandamx/?hl=es-la"><img src="../img/Instagram.png" alt="">Instagram</a></li>
+            	<li><a href="https://x.com/Helados_Holanda"><img src="../img/Twitter.png" alt="">Twitter / X</a></li>
+            	<li><a href="https://www.youtube.com/user/HeladosHolandaMX"><img src="../img/Youtube.png" alt="">Youtube</a></li>
+            </ul>
+        </div>
+        <div class="columna">
+           <h3>Ubicación</h3>
+           <ul>
+               <li><a href="https://www.heladosholanda.com.mx/location-selector.html">Selección de Ubicación</a></li>
+           </ul>
+        </div>
+        <div class="footer-bottom">
+           <p>© 2026 Helados Holanda - Proyecto práctico</p>
+        </div>
+    </div>
+    </footer>
+    
+    <a href="#" class="btn-arriba">
+            <img src="../img/Boton-regreso.png" alt="Regreso">
+        </a>
+        
+        <div id="modal" class="modal">
+            <span class="cerrar">&times;</span>
+            <img class="modal-contenido" id="img-grande">
+        </div>
+        
+        <script>
+            window.addEventListener("scroll", function(){
+                const boton = document.querySelector(".btn-arriba");
+                if(window.scrollY > 200){
+                    boton.classList.add("activo");
+                } else {
+                    boton.classList.remove("activo");
+                }
+            });
+            
+            
+            const imagenes = document.querySelectorAll(".img-promo");
+            const botones = document.querySelectorAll(".abrir-modal");
+            const modal = document.getElementById("modal");
+            const imgGrande = document.getElementById("img-grande");
+            const cerrar = document.querySelector(".cerrar");
+            
+            imagenes.forEach(img => {
+                img.addEventListener("click", function(){
+                    modal.style.display = "block";
+                    imgGrande.src = this.src;
+                });
+            });
+            
+            botones.forEach(btn => {
+                btn.addEventListener("click", function(e){
+                    e.preventDefault(); // evita que recargue la página
+                    
+                    const card = this.closest(".promo-card");
+                    const img = card.querySelector(".img-promo");
+                    
+                    modal.style.display = "block";
+                    imgGrande.src = img.src;
+                });
+            });
+            
+            
+            cerrar.onclick = function(){
+                modal.style.display = "none";
+            };
+        </script>
+    </body>
+</html>
